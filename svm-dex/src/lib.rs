@@ -85,6 +85,7 @@ fn protocol_slug(protocol: buffa::EnumValue<pb::Protocol>) -> &'static str {
         pb::Protocol::M0NativeOrder => "m0_native_order",
         pb::Protocol::PatchBuyback => "patch_buyback",
         pb::Protocol::Bxlw => "bxlw",
+        pb::Protocol::MeteoraDlmmPro => "meteora_dlmm_pro",
         pb::Protocol::Scorch => "scorch",
         pb::Protocol::Obsidian => "obsidian",
         pb::Protocol::Tesserav => "tesserav",

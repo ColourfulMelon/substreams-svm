@@ -40,6 +40,7 @@ Current coverage:
 - Meteora AMM
 - Meteora DAAM
 - Meteora DLMM
+- Meteora DLMM Pro `swap` without a referral account
 - Saros native swaps
 - OKX DEX V2
 - SPL Token Swap-compatible programs

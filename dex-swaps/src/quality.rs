@@ -144,6 +144,7 @@ pub(crate) fn verify_with_fees(
                 || crate::hadron::layout(ix).is_some()
                 || crate::legacy_amm::layout(ix).is_some()
                 || crate::picon_dlmm::layout(ix).is_some()
+                || crate::meteora_dlmm_pro::layout(ix).is_some()
                 || crate::m0_native_order::layout(ix).is_some()
                 || crate::patch_bxlw::layout(ix).is_some()
                 || crate::pancakeswap::legacy_layout(ix).is_some()
@@ -1210,6 +1211,9 @@ pub(crate) fn verify_with_fees(
                         || crate::picon_dlmm::settlement(index as u32,tx,ix,
                             &instructions[index+1..end as usize],mints,&successful_invocations)
                             != Some((input.amounts[0],*output.amounts.iter().min().unwrap()))) { continue; }
+                if layout.protocol == pb::Protocol::MeteoraDlmmPro
+                    && !crate::meteora_dlmm_pro::settlement(index as u32, ix, &instructions[index + 1..end as usize], &successful_invocations)
+                        .is_some_and(|receipt| receipt.matches(index as u32, input.index, &input.amounts, input.net_verified, output.index, &output.amounts, output.net_verified)) { continue; }
                 if layout.protocol==pb::Protocol::Pancakeswap && ix.data().starts_with(&crate::pancakeswap::LEGACY_SWAP)
                     && (!input.net_verified || !output.net_verified
                         || crate::pancakeswap::legacy_settlement(index as u32,tx,ix,
@@ -2774,6 +2778,20 @@ pub(crate) fn verify_with_fees(
                         || swap.input_mint != input.mint || swap.output_mint != output.mint
                         || (swap.input_amount,swap.output_amount) != (gross,net)
                         || expected_transfer.is_some_and(|position|position != input.index)
+                        || native_evidence.contains(&identity) { continue; }
+                    swap.protocol = (layout.protocol as i32).into(); evidence = Some(identity); break 'candidate;
+                }
+                if ix.program_id().0.as_slice() == crate::meteora_dlmm_pro::PROGRAM_ID {
+                    let Some(layout) = crate::meteora_dlmm_pro::layout(ix) else { continue };
+                    let Some(receipt) = crate::meteora_dlmm_pro::settlement(index as u32, ix, &instructions[index + 1..end as usize], &successful_invocations) else { continue };
+                    if scoped.len() != 2 { continue; }
+                    let (input, output) = (scoped[0], scoped[1]);
+                    let identity = (index as u32, input.index, output.index);
+                    if !receipt.matches(index as u32, input.index, &input.amounts, input.net_verified, output.index, &output.amounts, output.net_verified)
+                        || swap.amm_pool != *accounts[layout.pool].0 || swap.user != *accounts[layout.authority].0
+                        || swap.input_mint != input.mint || swap.output_mint != output.mint
+                        || Some((swap.input_amount, swap.output_amount)) != receipt.user_amounts()
+                        || expected_transfer.is_some_and(|position| position != input.index)
                         || native_evidence.contains(&identity) { continue; }
                     swap.protocol = (layout.protocol as i32).into(); evidence = Some(identity); break 'candidate;
                 }

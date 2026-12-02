@@ -33,6 +33,7 @@ in `quality.rs`. Additional native
 market layouts do not need separate imported modules or SQL schema changes.
 See [`native-venue-validation.md`](native-venue-validation.md) for verified
 variants and fixture evidence.
+Meteora DLMM Pro `swap` is in `meteora_dlmm_pro.rs`; see [its validation](meteora-dlmm-pro35-validation.md) for what is covered and what is left out.
 The pluto.31 pricing graph removes the derived fee-state stage; see [four-stage validation](stage31-validation.md).
 The pluto.33 SQL mapper uses gzip level 6; see [compression validation](gzip6-validation.md) and [package proof](stage33-package-proof.json). Decoder and metadata hashes remain unchanged.
 The pluto.32 [package proof](stage32-package-proof.json) preserves the four-stage graph and metadata caches.

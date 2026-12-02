@@ -91,6 +91,7 @@ pub enum Protocol {
     PROTOCOL_M0_NATIVE_ORDER = 83i32,
     PROTOCOL_PATCH_BUYBACK = 84i32,
     PROTOCOL_BXLW = 85i32,
+    PROTOCOL_METEORA_DLMM_PRO = 86i32,
 }
 impl Protocol {
     ///Idiomatic alias for [`Self::PROTOCOL_UNSPECIFIED`]; `Debug` prints the variant name.
@@ -351,6 +352,9 @@ impl Protocol {
     ///Idiomatic alias for [`Self::PROTOCOL_BXLW`]; `Debug` prints the variant name.
     #[allow(non_upper_case_globals)]
     pub const Bxlw: Self = Self::PROTOCOL_BXLW;
+    ///Idiomatic alias for [`Self::PROTOCOL_METEORA_DLMM_PRO`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MeteoraDlmmPro: Self = Self::PROTOCOL_METEORA_DLMM_PRO;
 }
 impl ::core::default::Default for Protocol {
     fn default() -> Self {
@@ -446,6 +450,7 @@ impl ::buffa::Enumeration for Protocol {
             83i32 => ::core::option::Option::Some(Self::PROTOCOL_M0_NATIVE_ORDER),
             84i32 => ::core::option::Option::Some(Self::PROTOCOL_PATCH_BUYBACK),
             85i32 => ::core::option::Option::Some(Self::PROTOCOL_BXLW),
+            86i32 => ::core::option::Option::Some(Self::PROTOCOL_METEORA_DLMM_PRO),
             _ => ::core::option::Option::None,
         }
     }
@@ -540,6 +545,7 @@ impl ::buffa::Enumeration for Protocol {
             Self::PROTOCOL_M0_NATIVE_ORDER => "PROTOCOL_M0_NATIVE_ORDER",
             Self::PROTOCOL_PATCH_BUYBACK => "PROTOCOL_PATCH_BUYBACK",
             Self::PROTOCOL_BXLW => "PROTOCOL_BXLW",
+            Self::PROTOCOL_METEORA_DLMM_PRO => "PROTOCOL_METEORA_DLMM_PRO",
         }
     }
     fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
@@ -702,6 +708,9 @@ impl ::buffa::Enumeration for Protocol {
                 ::core::option::Option::Some(Self::PROTOCOL_PATCH_BUYBACK)
             }
             "PROTOCOL_BXLW" => ::core::option::Option::Some(Self::PROTOCOL_BXLW),
+            "PROTOCOL_METEORA_DLMM_PRO" => {
+                ::core::option::Option::Some(Self::PROTOCOL_METEORA_DLMM_PRO)
+            }
             _ => ::core::option::Option::None,
         }
     }
@@ -793,6 +802,7 @@ impl ::buffa::Enumeration for Protocol {
             Self::PROTOCOL_M0_NATIVE_ORDER,
             Self::PROTOCOL_PATCH_BUYBACK,
             Self::PROTOCOL_BXLW,
+            Self::PROTOCOL_METEORA_DLMM_PRO,
         ]
     }
 }

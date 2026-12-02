@@ -64,6 +64,7 @@ pub(crate) const VENUES: &[(Protocol, [u8; 32])] = &[
     (Protocol::AldrinV1, crate::legacy_amm::ALDRIN),
     (Protocol::Cropper, crate::legacy_amm::CROPPER),
     (Protocol::PiconDlmm, crate::picon_dlmm::PROGRAM_ID),
+    (Protocol::MeteoraDlmmPro, crate::meteora_dlmm_pro::PROGRAM_ID),
     (Protocol::M0NativeOrder, crate::m0_native_order::PROGRAM_ID),
     (Protocol::PatchBuyback, crate::patch_bxlw::PATCH),
     (Protocol::Bxlw, crate::patch_bxlw::BXLW),
@@ -105,6 +106,7 @@ pub(crate) fn layout(ix: &InstructionView) -> Option<Layout> {
     if [crate::patch_bxlw::PATCH.as_slice(),crate::patch_bxlw::BXLW.as_slice()].contains(&ix.program_id().0.as_slice()) { return crate::patch_bxlw::layout(ix); }
     if ix.program_id().0.as_slice() == crate::m0_native_order::PROGRAM_ID { return crate::m0_native_order::layout(ix); }
     if ix.program_id().0.as_slice() == crate::picon_dlmm::PROGRAM_ID { return crate::picon_dlmm::layout(ix); }
+    if ix.program_id().0.as_slice() == crate::meteora_dlmm_pro::PROGRAM_ID { return crate::meteora_dlmm_pro::layout(ix); }
     if [crate::legacy_amm::ALDRIN.as_slice(),crate::legacy_amm::CROPPER.as_slice()].contains(&ix.program_id().0.as_slice()) { return crate::legacy_amm::layout(ix); }
     if ix.program_id().0.as_slice()==crate::raydium_cpmm_fork::PROGRAM_ID { return crate::raydium_cpmm_fork::layout(ix); }
     if ix.program_id().0.as_slice()==crate::janus::PROGRAM_ID { return crate::janus::layout(ix); }

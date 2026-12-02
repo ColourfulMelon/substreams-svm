@@ -33,6 +33,7 @@ mod oasis;
 mod meteora_amm;
 mod meteora_daam;
 mod meteora_dlmm;
+mod meteora_dlmm_pro;
 mod moonshot;
 mod native_venues;
 mod okx;
