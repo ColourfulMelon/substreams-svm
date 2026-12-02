@@ -50,4 +50,4 @@ The samples are not retained in the repository; the nine fixtures are. All 221 `
 
 ## Not established
 
-This is a bounded sample from two days of a beta program. It does not prove coverage of every pool configuration, of exact-output or price-impact variants (the IDL has none today), or of historical transactions before the sample. The protobuf bindings were regenerated with `make -C proto protogen`. No packaged replay against `v0.5.2-pluto.34` has been run for this change yet; that and the ClickHouse enum extension are release steps.
+This is a bounded sample from two days of a beta program. It does not prove coverage of every pool configuration, of exact-output or price-impact variants (the IDL has none today), or of historical transactions before the sample. The protobuf bindings were regenerated with `make -C proto protogen`. No packaged replay against `v0.5.2-pluto.34` was run before release: the packed modules had not processed real blocks through a Substreams endpoint when `v0.5.2-pluto.35` was tagged, and the owner chose to deploy without it. The ClickHouse enum extension is a deploy step.
